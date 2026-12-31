@@ -2,6 +2,18 @@
  
 A skill that makes your AI agent question you critically and get your approval **before** it does anything. The goal is fewer AI mistakes: the AI helps you work faster, and you stay in control.
  
+## Why I built this
+ 
+I wanted brainstorming with AI to be more critical. When I was a beginner, I
+wanted an assistant that fit me and kept digging until my ideas were fully
+drawn out.
+ 
+Even when the AI finds no more gaps, I still want to ask why, as the one doing
+QC. The AI explains, and if that reveals a gap, it questions me again.
+ 
+The point is that we, as planners, use our own critical thinking. The AI only
+executes. Planning and QC stay with the user.
+ 
 ## How it works
  
 - Turns on only when you call it, then stays on for the rest of that conversation.
@@ -46,4 +58,5 @@ The agent should first ask what "inactive" means, for instance whether paying su
 ## License
  
 [MIT](LICENSE)
+ 
  
