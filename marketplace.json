@@ -1,0 +1,13 @@
+{
+  "name": "continuous-improvement",
+  "owner": {
+    "name": "UzzzDev"
+  },
+  "plugins": [
+    {
+      "name": "continuous-improvement",
+      "source": "./",
+      "description": "Critical questioning and explicit approval before every execution."
+    }
+  ]
+}
