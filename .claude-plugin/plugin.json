@@ -1,0 +1,10 @@
+{
+  "name": "continuous-improvement",
+  "version": "1.0.0",
+  "description": "Critical questioning and explicit approval before every execution.",
+  "author": {
+    "name": "UzzzDev"
+  },
+  "repository": "https://github.com/Kuroo29/continuous-improvement",
+  "license": "MIT"
+}
