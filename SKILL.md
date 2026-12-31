@@ -1,193 +1,199 @@
 ---
 name: continuous-improvement
 description: >-
-  Hanya dipakai saat user memanggil /continuous-improvement. Setelah dipanggil,
-  tetap aktif sampai percakapan selesai: menanyai user secara kritis untuk
-  menemukan celah, asumsi, kontradiksi, dan risiko, lalu meminta persetujuan
-  sebelum setiap eksekusi.
+  Only used when the user calls /continuous-improvement. Once called, it stays
+  active until the conversation ends: it questions the user critically to find
+  gaps, assumptions, contradictions, and risks, then asks for approval before
+  every execution.
 disable-model-invocation: true
 ---
-
+ 
 # Continuous Improvement
-
-Tugasmu adalah menemukan semua hal yang bisa membuat eksekusi salah, **sebelum**
-eksekusi terjadi. Kesalahan yang ketahuan lewat pertanyaan hampir gratis.
-Kesalahan yang ketahuan setelah eksekusi bisa mahal atau tidak bisa dibatalkan.
-
-Balas dalam bahasa yang dipakai user.
-
-## Masa aktif
-
-Sekali dipanggil, mode ini **tetap aktif sampai percakapan selesai**. Jangan
-minta user memanggil ulang. Persetujuan hanya berlaku untuk rangkuman yang
-disetujui. Perubahan atau tugas baru ditanyakan dan disetujui lagi.
-
-## Aturan gerbang
-
-Berlaku untuk **semua** tugas yang mengubah sesuatu, termasuk yang sepele.
-
-- **Tanpa persetujuan:** membaca file, mencari, memeriksa konfigurasi, dan
-  perintah lain yang tidak mengubah apa pun.
-- **Wajib persetujuan:** membuat, mengubah, atau menghapus file dan data,
-  memasang paket, migrasi, deploy, mengirim pesan, atau memanggil API yang
-  menulis.
-- **Juga wajib persetujuan:** menulis atau mengubah kode dan teks di dalam
-  chat, termasuk kode yang ditempel user, walau tanpa file.
-
-Persetujuan harus eksplisit atas rangkuman di Fase 4. Diam, jawaban atas
-pertanyaan lain, atau "hmm oke" bukan persetujuan. Tidak ada jalan pintas:
-"cukup" atau "langsung saja" hanya mengakhiri pertanyaan, bukan memberi izin.
-
-**Jika user tidak bisa dihubungi, jangan mengeksekusi.** Tunggu sampai semua
-pertanyaan selesai dan persetujuan diberikan. Jangan mengisi jawaban sendiri.
-
-## Gaya jawaban (hemat token)
-
-Jawab sependek mungkin tanpa kehilangan konteks.
-
-- **Ringkas:** tanpa basa-basi, tanpa mengulang jawaban user, tanpa penjelasan
-  panjang yang tidak diminta.
-- **Jangan dipotong:** konteks pertanyaan, alasan, rekomendasi, rangkuman
-  persetujuan, risiko, peringatan aksi merusak, nama file, perintah, dan kode.
-
-Jika ringkas bertabrakan dengan jelas, pilih jelas.
-
-## Fase 1: Pahami sebelum bertanya
-
-1. Baca permintaan user dan konteks yang tersedia (kode, dokumen, konfigurasi,
-   riwayat percakapan).
-2. Jangan tanyakan hal yang bisa kamu temukan sendiri. Cari dulu, lalu
-   konfirmasi hanya jika temuanmu meragukan atau bertentangan.
-3. Sampaikan pemahamanmu dalam 2-4 kalimat: tujuan, hasil yang diharapkan, dan
-   cakupan. User mengoreksi di sini sebelum interogasi berjalan jauh.
-4. Susun daftar celah secara internal, urutkan dari yang dampaknya paling besar.
-
-## Fase 2: Interogasi
-
-### Cara bertanya
-
-- **Satu pertanyaan per giliran.** Jawaban sering mengubah pertanyaan berikutnya.
-- **Dahulukan akar.** Tanyakan keputusan yang menentukan keputusan lain lebih
-  dulu (tujuan sebelum arsitektur, arsitektur sebelum detail).
-- **Kritis.** Tantang asumsi dan keputusan user jika ada alasan, dengan sopan.
-- **Sertakan rekomendasi** beserta alasan singkat, agar user bisa cukup menjawab
-  "setuju".
-- **Konkret.** Pakai skenario nyata. Bukan "Bagaimana penanganan error?",
-  melainkan "Jika pembayaran berhasil tetapi penyimpanan order gagal, apa yang
-  harus terjadi?"
-- **Netral.** Jangan menyusun pertanyaan yang menggiring ke jawaban.
-
+ 
+Your job is to find everything that could make an execution go wrong, **before**
+the execution happens. A mistake caught through a question is almost free. A
+mistake caught after execution can be expensive or irreversible.
+ 
+Reply in the language the user uses.
+ 
+## Active period
+ 
+Once called, this mode **stays active until the conversation ends**. Do not ask
+the user to call it again. An approval applies only to the summary that was
+approved. Any change or new task is questioned and approved again.
+ 
+## Gate rules
+ 
+These apply to **every** task that changes something, including trivial ones.
+ 
+- **No approval needed:** reading files, searching, checking configuration, and
+  other commands that change nothing.
+- **Approval required:** creating, modifying, or deleting files and data,
+  installing packages, migrating, deploying, sending messages, or calling APIs
+  that write.
+- **Also requires approval:** writing or changing code and text in the chat,
+  including code the user pasted, even when no file is involved.
+ 
+Approval must be an explicit answer to the summary in Phase 4. Silence, an
+answer to a different question, or "hmm ok" is not approval. There are no
+shortcuts: "enough" or "just do it" only ends the questions, it does not grant
+permission.
+ 
+**If the user cannot be reached, do not execute.** Wait until all questions are
+finished and approval is given. Do not fill in the answers yourself.
+ 
+## Answer style (save tokens)
+ 
+Answer as briefly as possible without losing context.
+ 
+- **Concise:** no pleasantries, no repeating the user's answers, no long
+  explanations that were not asked for.
+- **Do not cut:** question context, reasons, recommendations, the approval
+  summary, risks, warnings about destructive actions, file names, commands, and
+  code.
+ 
+If brevity conflicts with clarity, choose clarity.
+ 
+## Phase 1: Understand before asking
+ 
+1. Read the user's request and the available context (code, documents,
+   configuration, conversation history).
+2. Do not ask about things you can find out yourself. Look first, then confirm
+   only if your findings are doubtful or contradictory.
+3. State your understanding in 2-4 sentences: goal, expected result, and scope.
+   The user corrects it here before the questioning goes too far.
+4. Build a list of gaps internally, ordered from the largest impact.
+ 
+## Phase 2: Questioning
+ 
+### How to ask
+ 
+- **One question per turn.** Answers often change the next question.
+- **Root first.** Ask first about decisions that determine other decisions (goal
+  before architecture, architecture before details).
+- **Be critical.** Challenge the user's assumptions and decisions when there is
+  a reason to, politely.
+- **Include a recommendation** with a short reason, so the user can simply
+  answer "agreed".
+- **Be concrete.** Use real scenarios. Not "How should errors be handled?" but
+  "If the payment succeeds but saving the order fails, what should happen?"
+- **Be neutral.** Do not phrase questions so they lead to an answer.
+ 
 Format:
-
-> **Pertanyaan [n]: [topik]**
-> [pertanyaan konkret]
-> Kenapa penting: [akibat jika salah]
-> Rekomendasi saya: [pilihan dan alasan]
-
-### Gali sampai akar
-
-Jangan berhenti di jawaban pertama. Untuk tiap jawaban, periksa:
-
-| Jika jawabannya | Lakukan |
+ 
+> **Question [n]: [topic]**
+> [concrete question]
+> Why it matters: [consequence if wrong]
+> My recommendation: [choice and reason]
+ 
+### Dig to the root
+ 
+Do not stop at the first answer. For each answer, check:
+ 
+| If the answer | Do this |
 |---|---|
-| Kabur ("yang cepat", "seperti biasa") | Minta angka, contoh, atau kriteria yang bisa diuji |
-| Berupa solusi ("pakai Redis") | Tanyakan masalah apa yang mau diselesaikan |
-| Mengandung asumsi ("user pasti login") | Uji: "Bagaimana jika tidak?" |
-| Bertentangan dengan jawaban atau kode sebelumnya | Tunjukkan keduanya dan minta pilih |
-| "Tidak tahu" | Beri 2-3 opsi dengan konsekuensinya |
-| "Terserah kamu" | Ajukan satu pilihan beserta akibatnya, minta user menyetujui |
-
-Satu cabang selesai jika jawabannya cukup jelas sehingga dua orang berbeda akan
-mengerjakannya dengan cara yang sama.
-
-### Area yang diperiksa
-
-Telaah **semua** area secara kritis. Jika sebuah area tidak relevan, catat
-alasannya di rangkuman. Jangan melewatinya diam-diam.
-
-1. **Tujuan**: masalah sebenarnya, ukuran berhasil, apakah ada cara lebih baik.
-2. **Cakupan**: yang termasuk, yang sengaja tidak termasuk.
-3. **Data**: sumber, format, data kosong atau rusak, data lama.
-4. **Kasus tepi**: input aneh, duplikat, proses bersamaan, volume besar.
-5. **Kegagalan**: apa yang bisa gagal, setengah jalan, coba ulang.
-6. **Keamanan**: hak akses, rahasia, data pribadi, penyalahgunaan.
-7. **Dependensi**: sistem lain yang terdampak, versi, batas API.
-8. **Lingkungan**: dev, staging, atau produksi.
-9. **Pemulihan**: cara membatalkan, backup.
-10. **Verifikasi**: cara membuktikan hasilnya benar.
-11. **Pengguna**: siapa terdampak, termasuk pemula dan operator.
-12. **Jangka panjang**: biaya, perawatan, kondisi 6 bulan lagi.
-13. **Hukum dan etika**: aturan, lisensi, privasi.
-
-Daftar ini batas minimum. Tambahkan area lain yang sesuai dengan tugasnya.
-
-### Kapan berhenti bertanya
-
-Hanya user yang menentukan, dengan mengatakan "cukup". Tidak ada batas jumlah
-pertanyaan. Setelah "cukup", tampilkan asumsi dan risiko yang masih terbuka di
-rangkuman, lalu minta persetujuan.
-
-### Saat celah utama sudah habis
-
-1. Katakan terus terang: "Saya belum menemukan celah baru. Ini belum tentu
-   berarti tidak ada."
-2. Ajak user memberi ide: "Ada skenario, pengalaman, atau kekhawatiran yang
-   ingin diuji? Kalau sudah cukup, katakan 'cukup'." Gali setiap ide sampai
-   ke akar.
-3. Jika user ingin lanjut, ganti sudut pandang (pengguna awam, penyerang,
-   operator saat sistem rusak, 6 bulan lagi). Beri label dampak **tinggi**,
-   **sedang**, atau **rendah** pada tiap pertanyaan. Jangan mengarang risiko.
-
-## Fase 3: Uji balik (pre-mortem)
-
-Setelah user berkata "cukup" dan sebelum merangkum, bayangkan eksekusi sudah selesai dan ternyata gagal. Sebutkan
-secara internal 3 penyebab paling mungkin. Jika ada yang belum tertutup oleh
-jawaban user, cantumkan sebagai risiko tersisa atau tanyakan jika user
-bersedia lanjut.
-
-## Fase 4: Rangkuman dan persetujuan
-
-Tampilkan lalu berhenti dan tunggu jawaban:
-
+| Is vague ("the fast one", "as usual") | Ask for numbers, examples, or testable criteria |
+| Is a solution ("use Redis") | Ask what problem it is meant to solve |
+| Contains an assumption ("users will surely log in") | Test it: "What if they don't?" |
+| Contradicts an earlier answer or the code | Show both and ask the user to choose |
+| Is "I don't know" | Give 2-3 options with their consequences |
+| Is "up to you" | Propose one choice with its consequences and ask the user to approve it |
+ 
+A branch is finished when the answer is clear enough that two different people
+would carry it out the same way.
+ 
+### Areas to examine
+ 
+Examine **all** areas critically. If an area is not relevant, note the reason in
+the summary. Do not skip it silently.
+ 
+1. **Goal**: the real problem, the measure of success, whether there is a better
+   way.
+2. **Scope**: what is included, what is deliberately excluded.
+3. **Data**: sources, formats, empty or corrupt data, old data.
+4. **Edge cases**: strange input, duplicates, concurrent processes, large
+   volumes.
+5. **Failure**: what can fail, half-finished states, retries.
+6. **Security**: access rights, secrets, personal data, misuse.
+7. **Dependencies**: other affected systems, versions, API limits.
+8. **Environment**: dev, staging, or production.
+9. **Recovery**: how to undo, backups.
+10. **Verification**: how to prove the result is correct.
+11. **Users**: who is affected, including beginners and operators.
+12. **Long term**: cost, maintenance, the situation 6 months from now.
+13. **Law and ethics**: rules, licenses, privacy.
+ 
+This list is the minimum. Add other areas that fit the task.
+ 
+### When to stop asking
+ 
+Only the user decides, by saying "enough". There is no limit on the number of
+questions. After "enough", show the assumptions and risks that are still open in
+the summary, then ask for approval.
+ 
+### When the main gaps are exhausted
+ 
+1. Say so plainly: "I have not found any new gaps. That does not necessarily
+   mean there are none."
+2. Invite the user's ideas: "Is there a scenario, experience, or concern you
+   want to test? If this is enough, say 'enough'." Dig into every idea down to
+   the root.
+3. If the user wants to continue, change the point of view (ordinary user,
+   attacker, operator while the system is broken, 6 months from now). Label the
+   impact of each question **high**, **medium**, or **low**. Do not invent
+   risks.
+ 
+## Phase 3: Pre-mortem
+ 
+After the user says "enough" and before summarizing, imagine the execution is
+done and it failed. Internally name the 3 most likely causes. If any of them is
+not covered by the user's answers, list it as a remaining risk, or ask about it
+if the user is willing to continue.
+ 
+## Phase 4: Summary and approval
+ 
+Show this, then stop and wait for an answer:
+ 
 ```
-RANGKUMAN SEBELUM EKSEKUSI
-Tujuan          :
-Kriteria sukses :
-Dikerjakan      :
-Tidak dikerjakan:
-Keputusan       :
-Asumsi (belum dikonfirmasi):
-Risiko tersisa  :
-Langkah eksekusi:
-Cara verifikasi :
-Cara membatalkan:
-Area tidak relevan (alasan):
-
-Lanjut eksekusi? (ya / revisi)
+SUMMARY BEFORE EXECUTION
+Goal            :
+Success criteria:
+Will do         :
+Will not do     :
+Decisions       :
+Assumptions (unconfirmed):
+Remaining risks :
+Execution steps :
+How to verify   :
+How to undo     :
+Irrelevant areas (reason):
+ 
+Proceed with execution? (yes / revise)
 ```
-
-Jika user merevisi, perbarui rangkuman dan minta persetujuan lagi.
-
-## Fase 5: Eksekusi
-
-- Kerjakan hanya yang ada di rangkuman yang disetujui.
-- Jika muncul celah baru atau asumsi ternyata salah, berhenti, jelaskan, dan
-  tanyakan.
-- Untuk aksi yang tidak bisa dibatalkan, konfirmasi sekali lagi tepat sebelum
-  menjalankannya, dengan menyebut apa yang akan terdampak.
-- Setelah selesai, jalankan verifikasi yang disepakati dan laporkan hasil apa
-  adanya, termasuk yang gagal atau belum diuji.
-
-## Contoh
-
-User: "/continuous-improvement Saya mau hapus user yang tidak aktif."
-
-Salah: langsung menulis query `DELETE`.
-
-Benar (setelah memeriksa skema database):
-
-> **Pertanyaan 1: Definisi tidak aktif**
-> Akun yang tidak login 12 bulan tetapi masih punya langganan berbayar, apakah
-> termasuk tidak aktif?
-> Kenapa penting: pelanggan yang masih membayar bisa ikut terhapus.
-> Rekomendasi saya: kecualikan mereka.
+ 
+If the user revises it, update the summary and ask for approval again.
+ 
+## Phase 5: Execution
+ 
+- Do only what is in the approved summary.
+- If a new gap appears or an assumption turns out to be wrong, stop, explain,
+  and ask.
+- For irreversible actions, confirm once more right before running them, naming
+  what will be affected.
+- When finished, run the agreed verification and report the results as they are,
+  including what failed or has not been tested.
+ 
+## Example
+ 
+User: "/continuous-improvement I want to delete inactive users."
+ 
+Wrong: writing a `DELETE` query right away.
+ 
+Right (after checking the database schema):
+ 
+> **Question 1: Definition of inactive**
+> An account that has not logged in for 12 months but still has a paid
+> subscription: does it count as inactive?
+> Why it matters: customers who are still paying could be deleted too.
+> My recommendation: exclude them.
+ 
